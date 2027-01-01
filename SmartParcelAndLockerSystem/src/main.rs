@@ -9,7 +9,8 @@ struct BatchMetrics {
 fn main() {}
 
 // Stage 1: Basics, Control Flow and Fixed Arrays
-// Shipping Cost Calculator
+// Step 1: Shipping Cost Calculator
+#[allow(dead_code)]
 fn shipping_cost_calculate(weight: f64, distance: f64) -> f64 {
     /* //Method-I using if-else control statement
     let mut ship_cost = 50.0;
@@ -32,7 +33,7 @@ fn shipping_cost_calculate(weight: f64, distance: f64) -> f64 {
     ship_cost.clamp(100.0, 5000.0)
 }
 
-// Daily Batch Audit
+// Step 2: Daily Batch Audit
 fn batch_audit(batch: [f64; 7]) -> Option<BatchMetrics> {
     let mut sum = 0.0;
     let mut max_weight = 0.0;
@@ -62,4 +63,18 @@ fn batch_audit(batch: [f64; 7]) -> Option<BatchMetrics> {
     };
 
     Some(metrics)
+}
+
+// Stage 2: Ownership, Borrowing & slices
+// Step 3: Tracking Code Normalizer
+fn code_normalizer(code: &mut String) {
+    *code = code.trim().to_string();
+
+    // remember this useful method .starts_with for Strings
+
+    if !code.starts_with("PKG-") {
+        let mut package = String::from("PKG-");
+        package.push_str(code);
+        *code = package;
+    }
 }
