@@ -6,7 +6,10 @@ struct BatchMetrics {
     count_of_exceeding_weights: u32,
 }
 
-fn main() {}
+fn main() {
+    let code = String::from("PKG-PUNJ-401107-STD");
+    println!("The region is: {}", region_extractor(&code));
+}
 
 // Stage 1: Basics, Control Flow and Fixed Arrays
 // Step 1: Shipping Cost Calculator
@@ -77,4 +80,20 @@ fn code_normalizer(code: &mut String) {
         package.push_str(code);
         *code = package;
     }
+}
+
+// Step 4: Tracking Code Region Extractor
+fn region_extractor(code: &str) -> &str {
+    let mut i = 0;
+    let new_code = &code[4..];
+
+    // remember this whenever you want to iterate over bytes,  use the method .as_bytes()
+    for &charac in new_code.as_bytes() {
+        if charac == b'-' {
+            break;
+        }
+        i += 1;
+    }
+
+    &new_code[0..i]
 }
