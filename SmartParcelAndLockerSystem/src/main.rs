@@ -1,12 +1,15 @@
-fn main() {
-    // Stage 1: Basics, Control Flow and Fixed Arrays
-    // Shipping Cost Calculator
-    println!(
-        "The shipment cost is: {:.2}",
-        shipping_cost_calculate(5.45, 5.78)
-    );
+#[derive(Debug)]
+struct BatchMetrics {
+    sum: f64,
+    max_weight: f64,
+    avg_weight: f64,
+    count_of_exceeding_weights: u32,
 }
 
+fn main() {}
+
+// Stage 1: Basics, Control Flow and Fixed Arrays
+// Shipping Cost Calculator
 fn shipping_cost_calculate(weight: f64, distance: f64) -> f64 {
     /* //Method-I using if-else control statement
     let mut ship_cost = 50.0;
@@ -27,4 +30,36 @@ fn shipping_cost_calculate(weight: f64, distance: f64) -> f64 {
 
     let ship_cost = 50.0 + (weight * 12.5) + (distance * 0.5);
     ship_cost.clamp(100.0, 5000.0)
+}
+
+// Daily Batch Audit
+fn batch_audit(batch: [f64; 7]) -> Option<BatchMetrics> {
+    let mut sum = 0.0;
+    let mut max_weight = 0.0;
+    let mut count_of_exceeding_weights = 0;
+
+    for weight in batch {
+        if weight <= 0.0 {
+            return None;
+        } else if weight > 20.0 {
+            count_of_exceeding_weights += 1;
+        }
+
+        if weight > max_weight {
+            max_weight = weight;
+        }
+
+        sum += weight;
+    }
+
+    let avg_weight = sum / batch.len() as f64;
+
+    let metrics = BatchMetrics {
+        sum,
+        max_weight,
+        avg_weight,
+        count_of_exceeding_weights,
+    };
+
+    Some(metrics)
 }
